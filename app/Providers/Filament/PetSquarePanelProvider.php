@@ -10,6 +10,7 @@ use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
+use Filament\Support\Enums\Width;
 use Filament\Widgets\AccountWidget;
 use Filament\Widgets\FilamentInfoWidget;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
@@ -36,6 +37,10 @@ class PetSquarePanelProvider extends PanelProvider
             ->pages([
                 Dashboard::class,
             ])
+            // ->sidebarCollapsibleOnDesktop()
+            // ->sidebarWidth('16rem')
+            // ->maxContentWidth(Width::Full)
+            ->topNavigation()
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
             ->widgets([
                 AccountWidget::class,

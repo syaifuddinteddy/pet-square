@@ -22,7 +22,7 @@ class PetResource extends Resource
 {
     protected static ?string $model = Pet::class;
 
-    protected static string|BackedEnum|null $navigationIcon = Heroicon::OutlinedRectangleStack;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::Heart;
 
     public static function form(Schema $schema): Schema
     {
@@ -43,8 +43,8 @@ class PetResource extends Resource
     {
         return [
             'index' => ListPets::route('/'),
-            'view' => ViewPet::route('/{record}'),
             'create' => CreatePet::route('/create'),
+            'view' => ViewPet::route('/{record}'),
             'edit' => EditPet::route('/{record}/edit'),
         ];
     }

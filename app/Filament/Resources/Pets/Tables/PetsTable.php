@@ -42,6 +42,7 @@ class PetsTable
             ->filters([
                 TrashedFilter::make(),
             ])
+            ->recordUrl(null)
             ->recordActions([
                 ViewAction::make(),
 

@@ -64,6 +64,7 @@ class VisitsTable
 
                 TrashedFilter::make(),
             ])
+            ->recordUrl(null)
             ->recordActions([
                 EditAction::make(),
             ]);

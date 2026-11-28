@@ -37,6 +37,7 @@ class OwnersTable
             ->filters([
                 TrashedFilter::make(),
             ])
+            ->recordUrl(null)
             ->recordActions([
                 EditAction::make(),
             ])
