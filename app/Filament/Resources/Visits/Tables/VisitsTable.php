@@ -38,6 +38,16 @@ class VisitsTable
 
                 TextColumn::make('weight_kg')->label('Weight (kg)'),
                 TextColumn::make('temperature_c')->label('Temp (°C)')->toggleable(),
+                TextColumn::make('anamnesis')
+                    ->label('Anamnesis')
+                    ->limit(70)
+                    ->wrap()
+                    ->searchable()
+                    ->tooltip(function (TextColumn $column): ?string {
+                        $state = $column->getState();
+
+                        return strlen($state) > 70 ? $state : null;
+                    }),
                 TextColumn::make('diagnosis')->limit(50)->searchable(),
                 TextColumn::make('treatment')->limit(50)->toggleable(isToggledHiddenByDefault: true),
                 TextColumn::make('next_visit_date')->date('d M Y')->label('Next visit')->toggleable(),
