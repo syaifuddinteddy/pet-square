@@ -10,6 +10,11 @@ class ListVisits extends ListRecords
 {
     protected static string $resource = VisitResource::class;
 
+    public function getSubheading(): ?string
+    {
+        return 'Consultations, treatments, and follow-ups across the clinic.';
+    }
+
     protected function getHeaderActions(): array
     {
         return [

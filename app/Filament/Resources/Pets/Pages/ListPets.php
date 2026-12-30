@@ -10,6 +10,11 @@ class ListPets extends ListRecords
 {
     protected static string $resource = PetResource::class;
 
+    public function getSubheading(): ?string
+    {
+        return 'Patients and the owners linked to them.';
+    }
+
     protected function getHeaderActions(): array
     {
         return [

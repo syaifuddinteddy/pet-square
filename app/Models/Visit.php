@@ -34,4 +34,37 @@ class Visit extends Model
     {
         return $this->hasMany(VisitTreatment::class)->orderBy('sort_order');
     }
+
+    /**
+     * Badge color for the follow-up date, matching the list and dashboard.
+     */
+    public function followUpBadgeColor(): ?string
+    {
+        if ($this->next_visit_date === null) {
+            return null;
+        }
+
+        return match (true) {
+            $this->next_visit_date->isBefore(today()) => 'danger',
+            $this->next_visit_date->lte(today()->addDays(7)) => 'warning',
+            default => 'gray',
+        };
+    }
+
+    /**
+     * Short status hint shown under the follow-up date.
+     */
+    public function followUpStatus(): ?string
+    {
+        if ($this->next_visit_date === null) {
+            return null;
+        }
+
+        return match (true) {
+            $this->next_visit_date->isBefore(today()) => 'Overdue',
+            $this->next_visit_date->isToday() => 'Today',
+            $this->next_visit_date->lte(today()->addDays(7)) => 'Due within a week',
+            default => null,
+        };
+    }
 }

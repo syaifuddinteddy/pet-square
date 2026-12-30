@@ -10,6 +10,11 @@ class ListOwners extends ListRecords
 {
     protected static string $resource = OwnerResource::class;
 
+    public function getSubheading(): ?string
+    {
+        return 'Contact details for the people who bring pets in.';
+    }
+
     protected function getHeaderActions(): array
     {
         return [
